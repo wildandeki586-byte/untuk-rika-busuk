@@ -1,0 +1,443 @@
+.
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Rika ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#ff4f81,#ff9eb5,#ffd6e0);
+    color:white;
+}
+
+/* LOADING */
+
+.loader{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:#ff4f81;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+    animation:fadeOut 1s ease forwards;
+    animation-delay:3s;
+}
+
+.loader h1{
+    font-size:50px;
+    animation:pulse 2s infinite;
+}
+
+.loader p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* HEARTS */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    bottom:-100px;
+    color:rgba(255,255,255,0.7);
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* MAIN */
+
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.card{
+    width:100%;
+    max-width:1000px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,0.3);
+    animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hero{
+    padding:80px 20px;
+    text-align:center;
+    background:linear-gradient(to right,
+    rgba(255,79,129,0.8),
+    rgba(255,122,162,0.8));
+}
+
+.hero h1{
+    font-size:65px;
+    margin-bottom:15px;
+    animation:pulse 2s infinite;
+}
+
+.hero p{
+    font-size:22px;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+/* FOTO */
+
+.photo{
+    width:100%;
+    overflow:hidden;
+}
+
+.photo img{
+    width:100%;
+    display:block;
+    transition:0.6s;
+}
+
+.photo img:hover{
+    transform:scale(1.08);
+}
+
+/* CONTENT */
+
+.content{
+    padding:50px 35px;
+    text-align:center;
+}
+
+.content h2{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.content p{
+    font-size:18px;
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+/* CARDS */
+
+.cards{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.box{
+    background:rgba(255,255,255,0.18);
+    padding:30px;
+    border-radius:25px;
+    transition:0.4s;
+}
+
+.box:hover{
+    transform:translateY(-10px) scale(1.03);
+    background:rgba(255,255,255,0.25);
+}
+
+.emoji{
+    font-size:55px;
+    margin-bottom:15px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+/* BUTTON */
+
+.btn-love{
+    margin-top:40px;
+}
+
+button{
+    padding:18px 35px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#ff4f81;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff4f81;
+    color:white;
+}
+
+/* POPUP */
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:white;
+    color:#ff4f81;
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    z-index:999;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.popup.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h2{
+    margin-bottom:10px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:rgba(255,255,255,0.1);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:45px;
+}
+
+.content h2{
+    font-size:35px;
+}
+
+.content p{
+    font-size:16px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+
+<div class="loader">
+    <h1>Untuk Rika ❤️</h1>
+    <p>Tunggu dengat...</p>
+</div>
+
+<!-- MUSIC -->
+
+<audio autoplay loop>
+<source src="lagu.mp3" type="audio/mp3">
+</audio>
+
+<!-- HEARTS -->
+
+<div class="hearts">
+    <div class="heart" style="left:10%;font-size:25px;animation-delay:0s;">❤️</div>
+    <div class="heart" style="left:20%;font-size:35px;animation-delay:2s;">💕</div>
+    <div class="heart" style="left:35%;font-size:20px;animation-delay:4s;">💖</div>
+    <div class="heart" style="left:50%;font-size:30px;animation-delay:1s;">❤️</div>
+    <div class="heart" style="left:65%;font-size:25px;animation-delay:5s;">💘</div>
+    <div class="heart" style="left:80%;font-size:40px;animation-delay:3s;">💕</div>
+    <div class="heart" style="left:90%;font-size:25px;animation-delay:6s;">❤️</div>
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+<div class="card">
+
+    <div class="hero">
+        <h1>Untuk My Bub ❤️</h1>
+        <p>Website ini aku buat khusus buat kamu ✨</p>
+    </div>
+
+    <div class="photo">
+        <img src="1000143797.jpg" alt="Foto Kita">
+    </div>
+
+    <div class="content">
+
+        <h2>Allo Rika Busuk 💕</h2>
+
+        <p>
+            Makasih ya sudah hadir di hidupku.
+            Kamu selalu bikin hariku jadi lebih indah,
+            lebih bahagia, dan lebih berwarna ❤️
+        </p>
+
+        <p>
+            Semoga kita selalu bersama sampai kapanpun ✨
+        </p>
+
+        <div class="cards">
+
+            <div class="box">
+                <div class="emoji">😊</div>
+                <h3>Senyummu</h3>
+                <p>Selalu berhasil bikin aku semangat.</p>
+            </div>
+
+            <div class="box">
+                <div class="emoji">🌸</div>
+                <h3>Perhatianmu</h3>
+                <p>Hal kecil darimu selalu terasa spesial.</p>
+            </div>
+
+            <div class="box">
+                <div class="emoji">💖</div>
+                <h3>Cinta Kita</h3>
+                <p>Semoga selalu abadi selamanya.</p>
+            </div>
+
+        </div>
+
+        <div class="btn-love">
+            <button onclick="showPopup()">
+                Pencet Ini ❤️
+            </button>
+        </div>
+
+    </div>
+
+    <footer>
+        Made with love by Aak Wildan 💌
+    </footer>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+    <h2>I LOVE YOU ❤️</h2>
+    <p>Kamu adalah rumah terbaik buat aku 💕</p>
+</div>
+
+<script>
+
+function showPopup(){
+
+    const popup = document.getElementById('popup');
+
+    popup.classList.add('show');
+
+    setTimeout(() => {
+        popup.classList.remove('show');
+    },3000);
+
+}
+
+/* HEART GENERATOR */
+
+const heartsContainer = document.querySelector('.hearts');
+
+setInterval(() => {
+
+    const heart = document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML = '❤️';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+
+    heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    },10000);
+
+},500);
+
+</script>
+
+</body>
+</html>
+```
